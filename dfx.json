@@ -1,0 +1,45 @@
+{
+  "canisters": {
+    "defi_hub": {
+      "main": "src/canisters/defi_hub.mo",
+      "type": "motoko"
+    },
+    "icp_ledger": {
+      "main": "src/canisters/icp_ledger.mo",
+      "type": "motoko"
+    },
+    "icrc20_token": {
+      "main": "src/canisters/icrc20.mo",
+      "type": "motoko"
+    },
+    "icp_frontend": {
+      "dependencies": [
+        "defi_hub",
+        "icp_ledger",
+        "icrc20_token"
+      ],
+      "frontend": {
+        "entrypoint": "src/frontend/index.html"
+      },
+      "source": [
+        "src/frontend/dist",
+        "src/frontend/assets"
+      ],
+      "type": "assets"
+    }
+  },
+  "defaults": {
+    "build": {
+      "args": "",
+      "packtool": ""
+    }
+  },
+  "networks": {
+    "local": {
+      "bind": "127.0.0.1:8000",
+      "type": "ephemeral"
+    }
+  },
+  "output_env_file": ".env",
+  "version": 1
+}
